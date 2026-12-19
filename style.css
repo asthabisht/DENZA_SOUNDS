@@ -49,7 +49,7 @@ body, button, .credit, .status, .time, .line, .back, .sound-display h3 { font-fa
 .model-mark {width:82px;height:auto;margin-top:16px}
 h1,h2,.card {font-weight:500;line-height:1.25}
 
-.welcome h1,.chooser h1,.player h1,.chooser h2,.player h2,.card-label {font-family:Georgia,serif;font-weight:400}
+.welcome h1,.chooser h1,.player h1,.chooser h2,.player h2,.card-label {font-family:inherit;font-weight:400}
 .welcome h1 {max-width:18ch;letter-spacing:.16em}
 .chooser h2 {font-size:clamp(15px,2vw,23px);margin:0 0 18px}
 .cards {width:min(92vw,940px);gap:clamp(8px,1.6vw,18px)}
