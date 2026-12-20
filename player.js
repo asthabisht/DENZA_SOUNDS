@@ -32,9 +32,16 @@ function render(){
     card.onclick=()=>location.hash=terrain.name.toLowerCase();app.querySelector('.cards').append(card);
   }
 }
+function vehiclePortrait(t){
+  const [width,height] = t.photoSize;
+  return '<svg class="hero" role="img" aria-label="DENZA Z9GT — '+t.name+' terrain" viewBox="'+t.frame+'">'+
+    '<image href="'+t.art+'" width="'+width+'" height="'+height+'"/>'+
+    '<image href="assets/z9gt-registration.svg" width="1" height="1" preserveAspectRatio="none" transform="matrix('+t.plateMatrix+')"/>'+
+    '</svg>';
+}
 function player(){
   const t=terrains[current];app.className='player';
-  app.innerHTML=back+header+'<img class="model-mark" src="assets/z9gt.svg" alt="Z9GT"><h2>'+icon(t.icon)+t.name+'</h2><p class="line caps">'+t.line+'</p><img class="hero" src="'+t.art+'" alt="DENZA Z9GT — '+t.name+' terrain"><section class="sound-display" aria-label="Sounds of DENZA"><h3>Sounds of DENZA</h3><div class="seek"><span class="time">0:00</span><div class="meter"><div class="bars" aria-hidden="true"></div><span class="playhead" aria-hidden="true"></span><input aria-label="Playback position" type="range" value="0" step=".1" disabled></div><span class="time">–:––</span></div></section><div class="transport"><button id="prev" aria-label="Previous terrain">◀│</button><button class="play" aria-label="Play" disabled>▶</button><button id="next" aria-label="Next terrain">│▶</button><button id="mute" aria-label="Mute" disabled>Mute</button></div><p class="status" role="status"></p>';
+  app.innerHTML=back+header+'<img class="model-mark" src="assets/z9gt.svg" alt="Z9GT"><h2>'+icon(t.icon)+t.name+'</h2><p class="line caps">'+t.line+'</p>'+vehiclePortrait(t)+'<section class="sound-display" aria-label="Sounds of DENZA"><h3>Sounds of DENZA</h3><div class="seek"><span class="time">0:00</span><div class="meter"><div class="bars" aria-hidden="true"></div><span class="playhead" aria-hidden="true"></span><input aria-label="Playback position" type="range" value="0" step=".1" disabled></div><span class="time">–:––</span></div></section><div class="transport"><button id="prev" aria-label="Previous terrain">◀│</button><button class="play" aria-label="Play" disabled>▶</button><button id="next" aria-label="Next terrain">│▶</button><button id="mute" aria-label="Mute" disabled>Mute</button></div><p class="status" role="status"></p>';
   const q=s=>app.querySelector(s),seek=q('[type=range]'),play=q('.play'),mute=q('#mute'),status=q('.status');
   q('#back').onclick=()=>location.hash='choose';
   function move(delta){location.hash=terrains[(current+delta+terrains.length)%terrains.length].name.toLowerCase()}
