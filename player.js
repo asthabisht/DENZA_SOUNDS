@@ -2,7 +2,7 @@ const app = document.querySelector('#app');
 const {terrains,title,credit} = experience;
 let audio, current = 0, animationFrame;
 const icon = id => '<svg aria-hidden="true" class="icon"><use href="#'+id+'"/></svg>';
-const header = '<img class="logo" src="assets/denza.svg" alt="Denza"><h1>'+title+'</h1><div class="credit caps">'+credit+'</div>';
+const header = '<img class="logo" src="assets/denza-lockup-revised.png" alt="Denza"><h1>'+title+'</h1><div class="credit caps">'+credit+'</div>';
 const back = '<button class="back" id="back">‹ Back</button>';
 const time = n => Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0');
 let spectrumLoad;

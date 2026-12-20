@@ -62,3 +62,6 @@ h1,h2,.card {font-weight:500;line-height:1.25}
 .player .sound-display .meter {height:30px}
 .player .line {margin:4px 0 8px}
 @media(max-width:650px){.cards{width:min(90vw,440px)}.card{aspect-ratio:1.08}.player .hero{min-height:180px;object-fit:cover}.chooser{padding-top:55px}}
+
+.logo { width: 100px; height: auto; background: transparent; padding: 0; }
+.player .logo { width: 60px; }
